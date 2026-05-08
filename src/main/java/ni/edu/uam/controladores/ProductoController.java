@@ -6,34 +6,45 @@ import ni.edu.uam.servicios.CRUDInterface;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ProductoController implements CRUDInterface {
-    private List<Producto> productos = new ArrayList<>();
+public abstract class ProductoController implements CRUDInterface {
 
+    private final List<Producto> productos = new ArrayList<>();
 
     @Override
-    public void guardar(Object objeto) {
-        productos.add((Producto)objeto);
-
+    public void guardar(Producto objeto) {
+        productos.add(objeto);
     }
 
     @Override
-    public List ObtenerTodos() {
-        return List.of();
+    public List<Producto> obtenerTodos() {
+        return productos;
     }
 
     @Override
-    public void actualizar(long id, Object objeto) {
+    public void actualizar(long id, Producto objeto) {
         Producto producto = buscarId(id);
 
         if(producto != null){
-            producto.setNombre();
-            
+            producto.setNombre(objeto.getNombre());
         }
-
     }
 
     @Override
     public void eliminar(long id) {
+        Producto producto = buscarId(id);
 
+        if(producto != null){
+            productos.remove(producto);
+        }
+    }
+
+    @Override
+    public Producto buscarId(long id) {
+        for (Producto producto : productos) {
+            if (producto.getId() == id) {
+                return producto;
+            }
+        }
+        return null;
     }
 }
